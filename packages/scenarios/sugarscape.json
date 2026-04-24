@@ -1,0 +1,73 @@
+{
+  "scenario_name": "sugarscape",
+  "version": "1.0",
+  "description": "Classic Sugarscape simulation with two resource peaks and agent heterogeneity",
+  "world": {
+    "width": 50,
+    "height": 50,
+    "terrain_config": {
+      "0": {"name": "empty", "walkable": true, "cost": 1.0},
+      "1": {"name": "obstacle", "walkable": false, "cost": null}
+    },
+    "resource_peaks": [
+      {
+        "name": "northeast_peak",
+        "center": [12, 38],
+        "max_resource": 4,
+        "radius": 15,
+        "distribution": "gaussian"
+      },
+      {
+        "name": "southwest_peak",
+        "center": [38, 12],
+        "max_resource": 4,
+        "radius": 15,
+        "distribution": "gaussian"
+      }
+    ],
+    "resource_regrowth_rate": 1
+  },
+  "agents": {
+    "initial_count": 50,
+    "type": "gatherer",
+    "attributes": {
+      "vision": {
+        "min": 1,
+        "max": 6,
+        "distribution": "uniform"
+      },
+      "metabolism": {
+        "min": 1,
+        "max": 4,
+        "distribution": "uniform"
+      },
+      "initial_sugar": {
+        "min": 5,
+        "max": 25,
+        "distribution": "uniform"
+      }
+    },
+    "spawn_strategy": "random"
+  },
+  "simulation": {
+    "max_turns": 200,
+    "termination_conditions": {
+      "all_agents_dead": true,
+      "max_turns_reached": true
+    },
+    "save_turn_states": true,
+    "turn_save_interval": 1
+  },
+  "visualization": {
+    "colormap": "viridis",
+    "grid_lines": false,
+    "agent_size_scale": "sugar",
+    "show_metrics": true
+  },
+  "notes": [
+    "This scenario replicates the classic Sugarscape model from 'Growing Artificial Societies'",
+    "Two resource peaks create natural resource gradients",
+    "Agent heterogeneity in vision and metabolism leads to emergent inequality",
+    "Expected patterns: wealth concentration, spatial segregation, survival advantages for high-vision/low-metabolism agents"
+  ]
+}

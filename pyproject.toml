@@ -1,0 +1,38 @@
+[project]
+name = "geosim"
+version = "0.1.0"
+description = "Geospatial agent-based simulation framework"
+requires-python = ">=3.12"
+dependencies = [
+    "geosim-shared",
+    "geosim-runner",
+    "geosim-world-server",
+    "geosim-cli",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.6.0",
+    "pre-commit>=3.0.0",
+    "numpy>=1.24.0",
+    "matplotlib>=3.7.0",
+    "imageio>=2.30.0",
+]
+
+[tool.uv.sources]
+geosim-shared = { workspace = true }
+geosim-runner = { workspace = true }
+geosim-world-server = { workspace = true }
+geosim-cli = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+    "packages/agentcore/shared",
+    "packages/agentcore/runner",
+    "packages/agentcore/lambda/world_server",
+    "packages/agentcore/cli",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = []

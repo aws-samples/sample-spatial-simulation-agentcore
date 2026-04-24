@@ -1,0 +1,26 @@
+# CDK TypeScript-specific ignores
+# This supplements the root .gitignore with CDK-specific patterns
+
+# Compiled TypeScript
+*.js
+*.d.ts
+*.js.map
+*.d.ts.map
+
+# TypeScript build info
+tsconfig.tsbuildinfo
+
+# CDK specific
+cdk.out/
+.cdk.staging/
+cdk.context.json
+
+# Node modules (already in root but explicit here)
+node_modules/
+
+# Keep important JS config files
+!jest.config.js
+!.eslintrc.js
+
+# Keep the compiled bin files are actually TypeScript source
+!bin/*.js

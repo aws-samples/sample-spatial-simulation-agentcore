@@ -1,0 +1,9 @@
+skip-path:
+  - packages/cdk/cdk.out
+  - cdk.out
+  - .ruff_cache
+  - .claude
+  - .ash
+  - venv
+  - tests
+  - scratch

@@ -1,0 +1,219 @@
+[
+  {
+    "name": "initialize_world",
+    "description": "Create a new simulation world from scenario",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "scenario_name": {
+          "type": "string"
+        },
+        "config": {
+          "type": "object"
+        },
+        "simulation_id": {
+          "type": "string"
+        },
+        "world_id": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "grid": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "terrain_config": {
+          "type": "object",
+          "description": "Terrain type definitions for a world.",
+          "properties": {
+            "empty": {
+              "type": "object"
+            },
+            "obstacle": {
+              "type": "object"
+            },
+            "water": {
+              "type": "object"
+            },
+            "forest": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "spawn_agents",
+    "description": "Create agents in the simulation world",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "simulation_id": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "agent_type": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "simulation_id",
+        "count",
+        "attributes"
+      ]
+    }
+  },
+  {
+    "name": "get_agent_views",
+    "description": "Get perception data for multiple agents",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "simulation_id": {
+          "type": "string"
+        },
+        "agent_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "simulation_id",
+        "agent_ids"
+      ]
+    }
+  },
+  {
+    "name": "validate_moves",
+    "description": "Validate proposed moves and detect conflicts",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "simulation_id": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "A single agent's move decision.",
+            "properties": {
+              "agent_id": {
+                "type": "string"
+              },
+              "target_position": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "agent_id",
+              "target_position"
+            ]
+          }
+        }
+      },
+      "required": [
+        "simulation_id",
+        "decisions"
+      ]
+    }
+  },
+  {
+    "name": "apply_turn",
+    "description": "Apply a simulation turn with raw decisions (conflicts resolved server-side)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "simulation_id": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "A single agent's move decision.",
+            "properties": {
+              "agent_id": {
+                "type": "string"
+              },
+              "target_position": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "agent_id",
+              "target_position"
+            ]
+          }
+        }
+      },
+      "required": [
+        "simulation_id",
+        "decisions"
+      ]
+    }
+  },
+  {
+    "name": "check_termination",
+    "description": "Check if simulation should end",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "simulation_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "simulation_id"
+      ]
+    }
+  },
+  {
+    "name": "save_results",
+    "description": "Save final simulation results to S3",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "simulation_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "simulation_id"
+      ]
+    }
+  }
+]
